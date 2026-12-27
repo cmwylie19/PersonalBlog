@@ -6,30 +6,42 @@ import SEO from "../components/seo"
 import { rhythm } from "../utils/typography"
 
 const BlogIndex = ({ data, location, ...props }) => {
-  const [dark, setdark] = useState(false)
+  const [darkText, setDarkText] = useState(true)
   const siteTitle = data.site.siteMetadata.title
   const posts = data.allMarkdownRemark.edges
-  const setStyle = () => {
-    setdark(!dark)
-    
-    if (dark) {
-      document.body.style="background-color: #8a8a8a"
-    } else {
-      document.body.style="background-color: inherit"
+
+  React.useEffect(() => {
+    try {
+      setDarkText(window.localStorage.getItem("theme") !== "dark")
+    } catch {
+      // Keep the default when browser storage is disabled.
+    }
+  }, [])
+
+  React.useEffect(() => {
+    document.body.style.backgroundColor = darkText ? "inherit" : "#8a8a8a"
+  }, [darkText])
+
+  const toggleTheme = () => {
+    setDarkText(!darkText)
+    try {
+      window.localStorage.setItem("theme", darkText ? "dark" : "light")
+    } catch {
+      // The toggle still works for this visit.
     }
   }
-  React.useEffect(()=>setStyle(),[])
+
   return (
  
     <Layout
       {...props}
       location={location}
-      dark={dark}
-      toggleTheme={() => setStyle()}
+      dark={darkText}
+      toggleTheme={toggleTheme}
       title={siteTitle}
     >
       <SEO title="All posts" />
-      <Bio dark={dark} />
+      <Bio dark={darkText} />
       {posts.map(({ node }) => {
         const title = node.frontmatter.title || node.fields.slug
         return (
@@ -44,11 +56,11 @@ const BlogIndex = ({ data, location, ...props }) => {
                   {title}
                 </Link>
               </h3>
-              <small style={{fontWeight: 750,color: dark?"inherit":"#fbfbfb"}}>{node.frontmatter.date}</small>
+              <small style={{fontWeight: 750,color: darkText?"inherit":"#fbfbfb"}}>{node.frontmatter.date}</small>
             </header>
             <section>
               <p
-              style={{color: dark?"inherit":"#fbfbfb"}}
+              style={{color: darkText?"inherit":"#fbfbfb"}}
                 dangerouslySetInnerHTML={{
                   __html: node.frontmatter.description || node.excerpt,
                 }}

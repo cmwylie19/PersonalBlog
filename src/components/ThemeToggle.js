@@ -7,7 +7,7 @@ const ThemeToggle = ({theme, toggleTheme}) => (
     <div style={{ width: "10px" }}></div>{" "}
     <Toggle
       id="toggle"
-      defaultChecked={theme}
+      checked={theme}
       aria-label="Toggle Theme"
       onChange={toggleTheme}
     />
