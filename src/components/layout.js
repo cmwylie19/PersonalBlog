@@ -103,8 +103,7 @@ const Layout = ({
             Casey Wylie
           </a>
         </footer>
-        {/* <ThemeButton toggleTheme={toggleTheme} dark={dark} /> */}
-       {location.pathname == "/" && <ThemeButton toggleTheme={toggleTheme} dark={dark} /> }
+       {location.pathname == "/" && <ThemeButton toggleTheme={toggleTheme} theme={!dark} /> }
       </div>
     </div>
   )
